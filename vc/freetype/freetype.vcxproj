@@ -170,6 +170,9 @@
     <ClCompile Include="src\base\ftglyph.c" />
     <ClCompile Include="src\gzip\ftgzip.c" />
     <ClCompile Include="src\base\ftinit.c" />
+    <ClCompile Include="src\hvf\hvfdrv.c" />
+    <ClCompile Include="src\hvf\hvfload.c" />
+    <ClCompile Include="src\hvf\hvfobjs.c" />
     <ClCompile Include="src\lzw\ftlzw.c" />
     <ClCompile Include="src\base\ftstroke.c" />
     <ClCompile Include="src\base\ftsystem.c" />

@@ -140,6 +140,15 @@
     <ClCompile Include="src\svg\svg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\hvf\hvfdrv.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hvf\hvfobjs.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hvf\hvfload.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\ft2build.h">
