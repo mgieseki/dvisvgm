@@ -162,7 +162,7 @@ void VFReader::cmdFontDef (int len) const {
 	string fontpath = readString(pathlen);
 	string fontname = readString(namelen);
 	if (_actions) {
-		double ss = double(FixWord(ssize))*Length::pt2bp;
+		double ss = double(FixWord(ssize));
 		double ds = double(FixWord(dsize))*Length::pt2bp;
 		_actions->defineVFFont(fontnum, fontpath, fontname, checksum, ds, ss*_designSize);
 	}
