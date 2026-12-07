@@ -1,3 +1,18 @@
+dvisvgm-3.7 (2026-12-07)
+- fixed parsing of --no-specials argument (patch by Jurriaan Pruis, #306)
+- fixed incomplete differentiation between subfonts
+  (patch by J. McKenzie Alexander, #307)
+- fixed build error occurred if DISABLE_GS is set
+  (patch by J. McKenzie Alexander, #308)
+- fixed compilation error related to Clang/libc++ (patch by ShengYi Hung, #309)
+- fixed scaling of virtual fonts (patch by Dominik Peters, #310)
+- fixed calculation of extended character widths of TFM-based fonts
+  (patch by Dominik Peters, #311)
+- added warning if mutool is explicitly requested but not found
+- updated bundled brotli library to version 1.2.1
+- updated bundled woff2 library to version 1.0.3
+- updated bundled xxHash library to version 0.8.4
+
 dvisvgm-3.6.1 (2026-08-04)
 - fixed Unicode mapping of some ligatures
 - fixed several potential memory issues
