@@ -79,7 +79,24 @@
         <p class="rsslink">
     <a href="https://dvisvgm.de/index.xml"><i class="fa fa-rss"></i> RSS feed</a>
   </p>
-  <a name="116669cc5b8ff13a55145e760c05a42a"></a>
+  <a name="7fbf69872657295be5057db29f48d57a"></a>
+  <section class="card border-primary" style="margin-top:1.33em">
+    <div class="card-header bg-primary text-white">7 December 2026: dvisvgm 3.7 has been released</div>
+    <div class="card-body">
+      <ul>
+<li>Fixed the parsing of <code>--no-specials</code> argument (patch by Jurriaan Pruis) (<a href="https://github.com/mgieseki/dvisvgm/issues/306">issue #306</a>)</li>
+<li>Fixed an incomplete differentiation between subfonts (patch by J. McKenzie Alexander) (<a href="https://github.com/mgieseki/dvisvgm/issues/307">issue #307</a>)</li>
+<li>Fixed the build error that occurred if <code>DISABLE_GS</code> is set (patch by J. McKenzie Alexander) (<a href="https://github.com/mgieseki/dvisvgm/issues/308">issue #308</a>)</li>
+<li>Fixed a compilation error related to Clang/libc++ (patch by ShengYi Hung) (<a href="https://github.com/mgieseki/dvisvgm/issues/309">issue #309</a>)</li>
+<li>Fixed the scaling of virtual fonts (patch by Dominik Peters) (<a href="https://github.com/mgieseki/dvisvgm/issues/310">issue #310</a>)</li>
+<li>Fixed the calculation of extended character widths of TFM-based fonts (patch by Dominik Peters) (<a href="https://github.com/mgieseki/dvisvgm/issues/311">issue #311</a>)</li>
+<li>Added a warning shown if <code>mutool</code> is explicitly requested but not found</li>
+<li>Updated the bundled <a href="https://github.com/google/brotli">brotli</a> library to version 1.2.1.</li>
+<li>Updated the bundled <a href="https://github.com/google/woff2">woff2</a> library to version 1.0.3.</li>
+<li>Updated the bundled <a href="https://xxhash.com">xxHash</a> library to version 0.8.4.</li>
+</ul>
+</div>
+  </section><a name="116669cc5b8ff13a55145e760c05a42a"></a>
   <section class="card border-primary" style="margin-top:1.33em">
     <div class="card-header bg-primary text-white">4 August 2026: dvisvgm 3.6.1 has been released</div>
     <div class="card-body">
@@ -162,49 +179,6 @@ unchanged input files (<a href="https://github.com/mgieseki/dvisvgm/issues/120">
 <ul>
 <li>When converting PDF files, dvisvgm now shows the number of the page being processed.</li>
 <li>Added missing #include statement required as of GCC 15 (<a href="https://github.com/mgieseki/dvisvgm/issues/273">issue #273</a>).</li>
-</ul>
-</div>
-  </section><a name="3f63ce924775757c2323054679ec017d"></a>
-  <section class="card border-primary" style="margin-top:1.33em">
-    <div class="card-header bg-primary text-white">24 July 2024: dvisvgm 3.4 has been released</div>
-    <div class="card-body">
-      <ul>
-<li>
-<p>Option <code>--embed-bitmaps</code> is now also applied to images included with special <code>dvisvgm:img</code> (<a href="https://github.com/mgieseki/dvisvgm/issues/229">issue #229</a>).</p>
-</li>
-<li>
-<p>Added macro <code>{?cmyk(c,m,y,k)}</code> to allow for directly specifying CMYK colors in literal SVG fragments.</p>
-</li>
-<li>
-<p>Extended the dvips color specials to distinguish between fill and stroke colors. For further information see
-the <a href="/Manpage/#specials-dvisvgm:raw">manual page</a>.</p>
-</li>
-<li>
-<p>Added color special <code>color set</code> to replace the current color without pushing a new value onto the color stack.
-See the <a href="/Manpage/#specials-color">manual page</a> for more details.</p>
-</li>
-<li>
-<p>Added macros <code>{?fillcolor}</code> and <code>{?strokecolor}</code> to retrieve the current fill and stroke color, respectively.
-The former macro <code>{?color}</code> equals <code>{?fillcolor}</code> and is still available too.</p>
-</li>
-<li>
-<p>Replaced millimeter units with big point (bp) units in the message showing the extent of the generated SVG file.
-TeX&rsquo;s &ldquo;big points&rdquo; equal SVG, PostScript, and PDF points (1in = 72bp), while TeX points are slightly smaller (1in = 72.27pt).</p>
-<span class="d-inline-flex">
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#282a36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>$ dvisvgm -d2 frktest
-</span></span><span style="display:flex;"><span>pre-processing DVI file (format version 2)
-</span></span><span style="display:flex;"><span>  processing page 1
-</span></span><span style="display:flex;"><span>  graphic size: 398.34pt x 456.34pt (396.85bp x 454.63bp)
-</span></span><span style="display:flex;"><span>  output written to frktest.svg
-</span></span><span style="display:flex;"><span>1 of 1 page converted in 0.0754669 seconds</span></span></code></pre></div>
-</span>
-</li>
-<li>
-<p>Fixed the detection of MIME types depending of file name suffixes.</p>
-</li>
-<li>
-<p>Several small code improvements.</p>
-</li>
 </ul>
 </div>
   </section>

@@ -3,8 +3,30 @@
     <title>dvisvgm News</title>
     <description>News about the DVI to SVG converter dvisvgm.</description>
     <link>https://dvisvgm.de/News</link>
-    <pubDate>Tue, 04 Aug 2026 09:52:20 +0200</pubDate>
+    <pubDate>Mon, 07 Dec 2026 13:43:30 +0100</pubDate>
     <language>en</language>
+    
+    <item>
+      <title>dvisvgm 3.7 has been released</title>
+      <link>https://mgieseki.github.io/dvisvgm/News/#7fbf69872657295be5057db29f48d57a</link>
+      <pubDate>Mon, 07 Dec 2026 13:35:32 +0100</pubDate>
+      <guid>7fbf69872657295be5057db29f48d57a</guid>
+      <description>
+        <![CDATA[<ul>
+<li>Fixed the parsing of <code>--no-specials</code> argument (patch by Jurriaan Pruis) (<a href="https://github.com/mgieseki/dvisvgm/issues/306">issue #306</a>)</li>
+<li>Fixed an incomplete differentiation between subfonts (patch by J. McKenzie Alexander) (<a href="https://github.com/mgieseki/dvisvgm/issues/307">issue #307</a>)</li>
+<li>Fixed the build error that occurred if <code>DISABLE_GS</code> is set (patch by J. McKenzie Alexander) (<a href="https://github.com/mgieseki/dvisvgm/issues/308">issue #308</a>)</li>
+<li>Fixed a compilation error related to Clang/libc++ (patch by ShengYi Hung) (<a href="https://github.com/mgieseki/dvisvgm/issues/309">issue #309</a>)</li>
+<li>Fixed the scaling of virtual fonts (patch by Dominik Peters) (<a href="https://github.com/mgieseki/dvisvgm/issues/310">issue #310</a>)</li>
+<li>Fixed the calculation of extended character widths of TFM-based fonts (patch by Dominik Peters) (<a href="https://github.com/mgieseki/dvisvgm/issues/311">issue #311</a>)</li>
+<li>Added a warning shown if <code>mutool</code> is explicitly requested but not found</li>
+<li>Updated the bundled <a href="https://github.com/google/brotli">brotli</a> library to version 1.2.1.</li>
+<li>Updated the bundled <a href="https://github.com/google/woff2">woff2</a> library to version 1.0.3.</li>
+<li>Updated the bundled <a href="https://xxhash.com">xxHash</a> library to version 0.8.4.</li>
+</ul>
+]]>
+      </description>
+    </item>
     
     <item>
       <title>dvisvgm 3.6.1 has been released</title>
@@ -128,7 +150,7 @@ unchanged input files (<a href="https://github.com/mgieseki/dvisvgm/issues/120">
     
     <item>
       <title>dvisvgm 3.4 has been released</title>
-      <link>https://mgieseki.github.io/dvisvgm/News/#3f63ce924775757c2323054679ec017d</link>
+      <link>https://mgieseki.github.io/dvisvgm/News/page/2/#3f63ce924775757c2323054679ec017d</link>
       <pubDate>Wed, 24 Jul 2024 11:56:33 +0200</pubDate>
       <guid>3f63ce924775757c2323054679ec017d</guid>
       <description>
@@ -315,7 +337,7 @@ the currently active color with CSS variable <a href="https://www.w3.org/TR/css-
     
     <item>
       <title>dvisvgm 3.0.4 has been released</title>
-      <link>https://mgieseki.github.io/dvisvgm/News/page/2/#18c114b527c5addfc18c55140c88911d</link>
+      <link>https://mgieseki.github.io/dvisvgm/News/page/3/#18c114b527c5addfc18c55140c88911d</link>
       <pubDate>Fri, 10 Mar 2023 10:41:33 +0100</pubDate>
       <guid>18c114b527c5addfc18c55140c88911d</guid>
       <description>
@@ -383,44 +405,6 @@ announcement of pre-release version 3.0 below. Version 3.0.1 fixes several issue
 <li>Several improvements of the autotools scripts (thanks to Sam James).</li>
 <li>Improved the processing of fonts performed by the new PDF handler.</li>
 </ul>
-]]>
-      </description>
-    </item>
-    
-    <item>
-      <title>dvisvgm 3.0: Pre-release of new major version</title>
-      <link>https://mgieseki.github.io/dvisvgm/News/page/3/#4d14c1e14bfd9d193a04ea4c1c3b47ff</link>
-      <pubDate>Mon, 17 Oct 2022 09:48:19 +0200</pubDate>
-      <guid>4d14c1e14bfd9d193a04ea4c1c3b47ff</guid>
-      <description>
-        <![CDATA[<p><em>dvisvgm</em> 3.0 is a new major version of the utility that&rsquo;s still considered beta status. While the new version doesn&rsquo;t bring
-many obvious new features, essential core functionality has changed under the hood. The following list gives an overview of the
-most important changes and additions.</p>
-<ul>
-<li>The previously bundled reduced FontForge library has been replaced with a dedicated font writer library used to create TrueType
-and WOFF files from the font data processed by <em>dvisvgm</em>.</li>
-<li>A new PDF handler based on <a href="https://www.mupdf.com/docs/mutool.html">mutool</a> has been added to retain dvisvgm&rsquo;s PDF conversion
-functionality after the removal of <a href="https://www.ghostscript.com/blog/pdfi.html">Ghostscript&rsquo;s old PDF interpreter</a>
-announced for version 10.1.0.
-<ul>
-<li>The new handler supports all font options of <em>dvisvgm</em>, i.e. in contrast to the current Ghostscript-based PDF processor,
-fonts can not only be embedded as paths but also as SVG, TTF, WOFF, and WOFF2 fonts (depending on options <code>--no-fonts</code> and <code>--font-format</code>).</li>
-<li>The new handler is still experimental and may contain bugs. Please report any issues via the
-<a href="https://github.com/mgieseki/dvisvgm/issues">issue tracker at GitHub</a>.</li>
-<li>Not all PDF features are supported – either because there is no simple equivalent in SVG or because mutool doesn&rsquo;t provide
-means to access the corresponding data. For example, Type 3 fonts and color gradients fills are not yet processed by <em>dvisvgm</em>&rsquo;s
-new PDF handler.</li>
-<li>The former Ghostscript-based PDF handler is still available. It&rsquo;s automatically invoked if <em>dvisvgm</em> finds a proper Ghostscript
-version. Otherwise, it looks for the <code>mutool</code> executable through the system&rsquo;s search path and uses the new handler in case it&rsquo;s found.
-The desired PDF handler can also be selected by setting environment variable <code>DVISVGM_PDF_PROC</code> to either <code>gs</code> or <code>mutool</code>.</li>
-</ul>
-</li>
-<li>Option <code>--embed-bitmaps</code> has been added to allow for embedding of external images referenced in DVI files into the generated
-SVG files. By default the SVG only contains a reference to the image.</li>
-<li>The optional filters <code>:even</code> and <code>:odd</code> have been added to option <code>--page</code> which limit the given page ranges to even and odd
-page numbers respectively.</li>
-</ul>
-<p>You can download the sources and pre-built binaries for MiKTeX from the <a href="https://github.com/mgieseki/dvisvgm/releases">project page at GitHub</a>.</p>
 ]]>
       </description>
     </item>
