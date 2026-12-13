@@ -151,6 +151,7 @@ TEST_F(TpicSpecialTest, dot) {
 TEST_F(TpicSpecialTest, stroke_polyline) {
 	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("pa", "1000 1000");
+	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 0");
 	handler.processSpecial("fp");
 	EXPECT_EQ(recorder.getXMLSnippet(),
@@ -161,8 +162,23 @@ TEST_F(TpicSpecialTest, stroke_polyline) {
 }
 
 
+TEST_F(TpicSpecialTest, stroke_collapsed_polyline) {
+	handler.processSpecial("pn", "1000");
+	handler.processSpecial("pa", "0 0");
+	handler.processSpecial("pa", "0 0");
+	handler.processSpecial("pa", "0 0");
+	handler.processSpecial("fp");
+	EXPECT_EQ(recorder.getXMLSnippet(),
+		"<circle cx='0' cy='0' r='36'/>"
+	);
+	EXPECT_DOUBLE_EQ(handler.penwidth(), 1.0);
+	EXPECT_LT(handler.grayLevel(), 0);
+}
+
+
 TEST_F(TpicSpecialTest, stroke_polygon) {
 	handler.processSpecial("pa", "0 0");
+	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 0");
 	handler.processSpecial("pa", "0 0");
@@ -179,7 +195,9 @@ TEST_F(TpicSpecialTest, stroke_polygon) {
 TEST_F(TpicSpecialTest, fill_polygon) {
 	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("pa", "1000 1000");
+	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 0");
+	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("wh");
 	handler.processSpecial("fp");
@@ -191,7 +209,9 @@ TEST_F(TpicSpecialTest, fill_polygon) {
 	recorder.clear();
 	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("pa", "1000 1000");
+	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 0");
+	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("pa", "0 0");
 	handler.processSpecial("wh");
 	handler.processSpecial("ip");
@@ -205,6 +225,7 @@ TEST_F(TpicSpecialTest, fill_polygon) {
 
 TEST_F(TpicSpecialTest, fill_dashed_polygon) {
 	handler.processSpecial("pa", "0 0");
+	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 1000");
 	handler.processSpecial("pa", "1000 0");
 	handler.processSpecial("pa", "0 0");

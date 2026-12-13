@@ -22,6 +22,7 @@
 #include <cstring>
 #include <sstream>
 #include <string>
+#include "algorithm.hpp"
 #include "Color.hpp"
 #include "EllipticalArc.hpp"
 #include "InputBuffer.hpp"
@@ -107,6 +108,7 @@ static unique_ptr<SVGElement> create_ellipse_element (double cx, double cy, doub
  *  @param[in] actions object providing the actions that can be performed by the SpecialHandler */
 void TpicSpecialHandler::drawLines (double ddist, SpecialActions &actions) {
 	if (!_points.empty() && (_penwidth > 0 || _grayLevel >= 0) && !actions.outputLocked()) {
+		_points.erase(algo::unique(_points), _points.end()); // remove adjacent duplicate points
 		unique_ptr<SVGElement> elem;
 		if (_points.size() == 1) {
 			const DPair &p = _points.back();
@@ -120,7 +122,7 @@ void TpicSpecialHandler::drawLines (double ddist, SpecialActions &actions) {
 				elem->setStrokeLineCap(SVGElement::LC_ROUND);
 			}
 			else {
-				while (_points.front() == _points.back())
+				if (_points.front() == _points.back())
 					_points.pop_back();
 				elem = util::make_unique<SVGElement>("polygon");
 				if (_grayLevel < 0)

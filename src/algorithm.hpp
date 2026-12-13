@@ -102,6 +102,12 @@ auto lower_bound (Container &c, const T &val, Compare cmp) -> decltype(std::begi
 }
 
 template <class Container>
+auto unique (Container &c) -> decltype(std::begin(std::declval<Container&>()))
+{
+	return std::unique(std::begin(c), std::end(c));
+}
+
+template <class Container>
 auto max_element (Container &c) -> decltype(std::begin(std::declval<Container&>()))
 {
 	return std::max_element(std::begin(c), std::end(c));
