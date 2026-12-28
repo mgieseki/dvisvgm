@@ -289,8 +289,8 @@ unique_ptr<const RangeMap> FontEngine::createCustomToUnicodeMap () const {
 	set<uint32_t> assignedCodePoints;
 	RangeMap gidToUnicodeMap = build_gid_to_unicode_map(_currentFace, assignedGIDs, assignedCodePoints);
 
-	// reassign initially active character map
-	if (FT_Set_Charmap(_currentFace, ftcharmap) != 0)
+	// reassign initially active character map (there's none if the font doesn't provide a Unicode map)
+	if (ftcharmap && FT_Set_Charmap(_currentFace, ftcharmap) != 0)
 		return nullptr;
 
 	// assign remaining GIDs to code points from a Private Use Area (PUA)

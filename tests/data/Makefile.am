@@ -14,6 +14,7 @@ EXTRA_DIST = \
 	frktest-nf-cmp.svg \
 	frktest-wf-cmp.svg \
 	lmmono12-regular.otf \
+	nounicode.pfb \
 	omarab.ofm \
 	ot1.cmap \
 	sample.dvi \

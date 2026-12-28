@@ -131,3 +131,22 @@ TEST_F(FontManagerTest, getFontById) {
 	EXPECT_EQ(fm.getFont("cmr10"), fm.getFontById(0));
 	EXPECT_EQ(fm.getFont(12), fm.getFontById(3));
 }
+
+
+// Fonts without Unicode charmap must keep their custom charmap even if other fonts
+// have been used in the meantime.
+TEST(PhysicalFontTest, charmap_without_unicode) {
+	auto font1 = PhysicalFont::create("nounicode", 0, 10, 10, PhysicalFont::Type::PFB);
+	auto font2 = PhysicalFont::create("cmr10", 0, 10, 10, PhysicalFont::Type::PFB);
+	auto nounicode = font_cast<PhysicalFont*>(font1.get());
+	auto cmr10 = font_cast<PhysicalFont*>(font2.get());
+	ASSERT_TRUE(nounicode);
+	ASSERT_TRUE(cmr10);
+	ASSERT_TRUE(nounicode->findAndAssignBaseFontMap());
+	EXPECT_TRUE(nounicode->getCharMapID().valid());
+	EXPECT_EQ(nounicode->glyphName('A'), "sym1");
+	EXPECT_EQ(nounicode->glyphName('B'), "sym2");
+	EXPECT_EQ(cmr10->glyphName('A'), "A");
+	EXPECT_EQ(nounicode->glyphName('A'), "sym1");
+	EXPECT_EQ(nounicode->glyphName('B'), "sym2");
+}
